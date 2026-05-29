@@ -1,0 +1,43 @@
+{
+  "folders": [
+    { "name": "Frontend (React + Three.js)", "path": "./frontend" },
+    { "name": "Backend (FastAPI)", "path": "./backend" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/__pycache__": true,
+      "**/.venv": true
+    },
+    "python.defaultInterpreterPath": "./backend/.venv/bin/python",
+    "tailwindCSS.experimental.classRegex": [
+      ["className\\s*=\\s*[\"'`]([^\"'`]*)[\"'`]"]
+    ],
+    "[python]": { "editor.defaultFormatter": "ms-python.black-formatter" },
+    "[javascriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" }
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "bradlc.vscode-tailwindcss",
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "ms-python.pylance",
+      "humao.rest-client"
+    ]
+  },
+  "launch": {
+    "configurations": [
+      {
+        "name": "Start FastAPI",
+        "type": "python",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": ["main:app", "--reload", "--port", "8000"],
+        "cwd": "${workspaceFolder:Backend (FastAPI)}"
+      }
+    ]
+  }
+}
